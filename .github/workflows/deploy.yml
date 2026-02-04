@@ -14,7 +14,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.10.8' # pubspec.yaml의 sdk 버전에 맞춤
+          # flutter-version을 특정하지 않으면 최신 stable 버전을 사용합니다.
 
       - name: Install dependencies
         run: flutter pub get
