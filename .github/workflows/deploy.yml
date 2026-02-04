@@ -21,7 +21,6 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          # flutter-version을 특정하지 않으면 최신 stable 버전을 사용합니다.
 
       - name: Install dependencies
         run: flutter pub get
@@ -29,9 +28,11 @@ jobs:
       - name: Build Web
         run: flutter build web --release --base-href "/my_flutter_web/"
 
-      - name: Deploy
-        id: deployment
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v2
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/web
+          path: ./build/web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v2
