@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main # 또는 사용하시는 기본 브랜치 이름
+      - master # 기본 브랜치 이름을 master로 변경
 
 jobs:
   build-and-deploy:
